@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo List App</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-tasks"></i> My Tasks</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-list"></i>
+                    <span>Total: <strong id="total-tasks">0</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Completed: <strong id="completed-tasks">0</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending: <strong id="pending-tasks">0</strong></span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input type="text" id="todo-input" placeholder="What needs to be done?" />
+                <button onclick="addTodo()">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+            <div class="options">
+                <select id="priority-select">
+                    <option value="low">
+                        <i class="fas fa-arrow-down"></i> Low Priority
+                    </option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="due-date" />
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterTodos('all')">
+                <i class="fas fa-th-large"></i> All
+            </button>
+            <button class="filter-btn" onclick="filterTodos('pending')">
+                <i class="fas fa-hourglass-half"></i> Pending
+            </button>
+            <button class="filter-btn" onclick="filterTodos('completed')">
+                <i class="fas fa-check-double"></i> Completed
+            </button>
+            <button class="filter-btn" onclick="filterTodos('high')">
+                <i class="fas fa-exclamation-circle"></i> High
+            </button>
+            <button class="filter-btn" onclick="filterTodos('medium')">
+                <i class="fas fa-minus-circle"></i> Medium
+            </button>
+            <button class="filter-btn" onclick="filterTodos('low')">
+                <i class="fas fa-arrow-circle-down"></i> Low
+            </button>
+        </div>
+
+        <div class="todos-list" id="todos-list"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
